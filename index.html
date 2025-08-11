@@ -1,135 +1,92 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4cc9f0">
+  <link rel="icon" href="logoIBDataLink.png">
+
   <meta charset="UTF-8">
-  <title>IBDataLink's DASHBOARD</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FIN Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <style>
-    * {
+    html, body {
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
+      background-color: #C0C0C0; /* тёмно-синий фон */
+      font-family: sans-serif;
     }
 
-    body {
-      min-height: 100vh;
-      background: #1E3A8A;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: white;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      overflow-x: hidden;
+    /* Фиксированная шапка с эффектом жидкого стекла */
+	header {
+	  position: static; /* или убрать вообще эту строку */
+	  top: auto;
+	  left: auto;
+	  right: auto;
+	}
+	
+    
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #4cc9f0;
+      font-weight: bold;
+      line-height: 46px; /* чтобы текст был по центру по вертикали */
     }
 
-    /* Упрощённый эффект жидкого стекла */
-    .glass-effect {
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    }
+    /* Отступ сверху для контента, чтобы он не залезал под шапку */
+	body {
+	  padding-top: 70px; /* чтобы контент не заходил под шапку */
+	}
+   
 
-    /* Шапка страницы */
-    header {
-      text-align: center;
-      padding: 15px 20px;
-      width: 100%;
-      max-width: 1200px;
-      margin-bottom: 15px;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-      margin-bottom: 8px;
-      color: white;
-      letter-spacing: 0.5px;
-    }
-
-    .subtitle {
-      font-size: 1rem;
-      opacity: 0.85;
-      max-width: 600px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
-
-    /* Контейнер для iframe */
     .iframe-container {
       position: relative;
       width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding-top: 50%; /* Соотношение сторон 4:3 */
+      padding-top: 75%;
       overflow: hidden;
-      border-radius: 12px 12px 0 0; /* Скругление только сверху */
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
     }
 
     .iframe-container iframe {
       position: absolute;
-      top: -12px; /* Сдвигаем вверх, чтобы скрыть нижнюю часть */
+      top: -5px;
       left: 0;
       width: 100%;
-      height: calc(100% + 70px); /* Увеличиваем высоту */
+      height: 120%;
       border: none;
     }
 
-    /* Подвал */
-    footer {
-      text-align: center;
-      padding: 20px;
-      margin-top: 30px; /* Увеличиваем отступ сверху */
-      font-size: 0.85rem;
-      opacity: 0.7;
-      width: 100%;
-      max-width: 1200px;
-    }
-
-    /* Адаптивность */
     @media (max-width: 768px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
       .iframe-container {
-        padding-top: 80%;
-      }
-      
-      h1 {
-        font-size: 1.8rem;
-      }
-      
-      .subtitle {
-        font-size: 0.9rem;
-      }
-      
-      .iframe-container iframe {
-        top: -25px;
-        height: calc(100% + 50px);
+        padding-top: 85%;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Шапка -->
-  <header class="glass-effect">
-    <h1>IBDataLink's DASHBOARD</h1>
-    <p class="subtitle">Аналитика в реальном времени. Интерактивные отчеты и визуализация данных.</p>
+  <header>
   </header>
-  
-  <!-- Контейнер с iframe -->
-  <div class="iframe-container glass-effect">
+
+  <div class="iframe-container">
     <iframe
       src="https://lookerstudio.google.com/embed/reporting/5a0c901a-99b7-40ed-9f16-0bf647f9d84b/page/p_a7b0hgzyud"
       allowfullscreen
       sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">
     </iframe>
   </div>
-  
-  <!-- Подвал -->
-  <footer class="glass-effect">
-    <p>© 2025 Аналитический дашборд | Компания "IBDataLink"</p>
-    <p>Created by IBDataLink Company | for [your company name] Company</p>
-  </footer>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('Service Worker зарегистрирован', reg))
+        .catch(err => console.error('Ошибка регистрации Service Worker', err));
+    }
+  </script>
+
 </body>
 </html>
